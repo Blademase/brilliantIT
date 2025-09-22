@@ -1,0 +1,18 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+
+html, body { height: 100%; }
+body { @apply bg-black text-white antialiased; }
+.scroll-silent {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+.scroll-silent::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    background: transparent;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+.scroll-silent::-webkit-scrollbar-thumb { background: transparent; }

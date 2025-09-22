@@ -1,0 +1,202 @@
+:root,
+.section {
+  --lx: 0.5;
+  --ly: 0.5;
+  --lint: 0;
+}
+
+.section {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  opacity: 0.42;
+  background-image: url("/images/hero-2.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.glow {
+  position: absolute;
+  right: -12%;
+  top: -14%;
+  width: min(90vmin, 1100px);
+  height: min(90vmin, 1100px);
+  z-index: -2;
+  border-radius: 50%;
+  filter: blur(36px);
+  background: radial-gradient(
+    60% 60% at 50% 50%,
+    rgba(79, 209, 197, 0.25),
+    rgba(151, 71, 255, 0.1) 70%,
+    transparent 100%
+  );
+}
+
+.ecoBlur {
+  position: absolute;
+  width: 70%;
+  pointer-events: none;
+  user-select: none;
+  left: 8%;
+  bottom: 0;
+  z-index: 3;
+}
+
+.planetWrap {
+  position: absolute;
+  right: -12vw;
+  top: -4%;
+  width: min(113vmin, 1300px);
+  filter: drop-shadow(0 40px 120px rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+  will-change: transform;
+  z-index: 0;
+}
+
+.planetImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform, filter;
+  mask-image: radial-gradient(140% 140% at 58% 42%, #000 58%, transparent 100%);
+}
+
+.planetWrap::after,
+.planetWrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.planetWrap::after {
+  filter: blur(30px);
+  mix-blend-mode: screen;
+  opacity: calc(0.4 * var(--lint));
+  background:
+    radial-gradient(
+      130% 130% at calc(var(--lx) * 100%) calc(var(--ly) * 100%),
+      rgba(130, 200, 255, 0.35),
+      rgba(130, 200, 255, 0) 55%
+    ),
+    radial-gradient(
+      60% 60% at 75% 30%,
+      rgba(255, 120, 180, 0.18),
+      transparent 70%
+    );
+}
+
+.planetWrap::before {
+  mix-blend-mode: screen;
+  opacity: calc(0.65 * var(--lint));
+  background: radial-gradient(
+    18% 14% at calc(var(--lx) * 100%) calc(var(--ly) * 100%),
+    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0) 60%
+  );
+}
+
+.content {
+  position: relative;
+  height: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 1;
+}
+
+.title {
+  margin-bottom: 3rem;
+  font-size: clamp(1.25rem, 1.1rem + 1.5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.laneMeasure {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+  display: inline-flex;
+  gap: 40px;
+  padding: 0 20px;
+}
+
+.view {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.lane {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  display: inline-flex;
+  gap: 40px;
+  padding: 0 20px;
+  will-change: transform;
+}
+
+.logoItem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 96px;
+  flex: 0 0 auto;
+}
+
+.logoImg {
+  height: 62px;
+  width: auto;
+  opacity: 0.94;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+.logoImg:hover {
+  opacity: 1;
+  transform: translateY(-1px) scale(1.03);
+}
+
+@media (max-width: 768px) {
+  .planetWrap {
+    right: -20vw;
+    top: 2%;
+    width: 130vmin;
+  }
+  .title {
+    font-size: clamp(1.4rem, 1rem + 4vw, 2.2rem);
+  }
+  .view {
+    height: 130px;
+  }
+  .logoItem {
+    height: 80px;
+  }
+  .logoImg {
+    height: 56px;
+  }
+}
