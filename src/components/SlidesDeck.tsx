@@ -2,10 +2,9 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Parallax, Mousewheel, Pagination } from "swiper/modules";
+import { Parallax, Mousewheel } from "swiper/modules";
 import type { Swiper as SwiperCore } from "swiper";
 import "swiper/css";
-import "swiper/css/pagination";
 
 import SaltHeroMetrics from "@/components/SaltHeroMetrics/SaltHeroMetrics";
 import ParallaxEcosystem from "@/components/ParallaxEcosystem/ParallaxEcosystem";
@@ -37,7 +36,7 @@ export default function SlidesDeck() {
         speed={900}
         spaceBetween={0}
         parallax
-        modules={[Parallax, Mousewheel, Pagination]}
+        modules={[Parallax, Mousewheel]}
         nested
         mousewheel={{
           forceToAxis: true,
@@ -46,7 +45,6 @@ export default function SlidesDeck() {
           sensitivity: 1,
         }}
         touchReleaseOnEdges
-        pagination={{ clickable: true }}
       >
         <SwiperSlide className="!h-full !w-full bg-black">
           <SaltHeroMetrics onFirstReveal={() => setNavEnabled(true)} />

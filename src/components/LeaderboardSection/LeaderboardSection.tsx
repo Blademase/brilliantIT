@@ -135,6 +135,7 @@ const baseRows: Row[] = [
     trend: "flat",
   },
 ];
+
 const allRows: Row[] = Array.from({ length: 6 }, (_, k) =>
   baseRows.map((r) => ({ ...r, rank: r.rank + k * baseRows.length })),
 ).flat();
@@ -163,22 +164,22 @@ const rowVariants: Variants = {
 function RowItem({
   row,
   indexInPage,
-  root,
+  rootRef,
   scrollDir,
 }: {
   row: Row;
   indexInPage: number;
-  root: Element | null;
+  rootRef?: React.RefObject<Element | null>;
   scrollDir: "down" | "up";
 }) {
   const ref = useRef<HTMLDivElement | null>(null);
   const inView = useInView(ref, {
-    root: root ?? undefined,
+    root: rootRef,
     amount: 0.35,
     margin: "120px 0px 120px 0px",
   });
-  const controls = useAnimation();
 
+  const controls = useAnimation();
   useEffect(() => {
     if (inView) controls.start("show");
     else controls.start(scrollDir === "up" ? "hideDown" : "hideUp");
@@ -228,11 +229,12 @@ function RowItem({
 }
 
 export default function LeaderboardSection({ onEdge }: Props) {
+  /* пагинация + lazy */
   const PAGE_SIZE = 8;
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [loading, setLoading] = useState(false);
+
   const rowsWrapRef = useRef<HTMLDivElement | null>(null);
-  const [rootEl, setRootEl] = useState<Element | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
   const hasMore = visible < allRows.length;
@@ -240,7 +242,6 @@ export default function LeaderboardSection({ onEdge }: Props) {
 
   useEffect(() => {
     if (!sentinelRef.current) return;
-    const root = rowsWrapRef.current ?? undefined;
     const io = new IntersectionObserver(
       (entries) => {
         const [e] = entries;
@@ -253,7 +254,11 @@ export default function LeaderboardSection({ onEdge }: Props) {
           return () => clearTimeout(t);
         }
       },
-      { root, rootMargin: "300px 0px 300px 0px", threshold: 0.01 },
+      {
+        root: rowsWrapRef.current ?? undefined,
+        rootMargin: "300px 0px 300px 0px",
+        threshold: 0.01,
+      },
     );
     io.observe(sentinelRef.current);
     return () => io.disconnect();
@@ -335,6 +340,7 @@ export default function LeaderboardSection({ onEdge }: Props) {
       <div className={styles.overlay} />
 
       <div className={styles.container}>
+        {/* Header */}
         <div className={styles.topRow}>
           <div className={styles.intro}>
             <motion.h1
@@ -395,10 +401,7 @@ export default function LeaderboardSection({ onEdge }: Props) {
 
         <motion.div
           className={styles.rows}
-          ref={(el) => {
-            rowsWrapRef.current = el;
-            if (el && rootEl !== el) setRootEl(el);
-          }}
+          ref={rowsWrapRef}
           style={{ clipPath, y: listY, opacity: listOpacity }}
           onWheelCapture={onWheelCapture}
           onTouchStart={onTouchStart}
@@ -409,7 +412,7 @@ export default function LeaderboardSection({ onEdge }: Props) {
               key={r.rank}
               row={r}
               indexInPage={idx % PAGE_SIZE}
-              root={rootEl}
+              rootRef={rowsWrapRef} // ← типобезопасно
               scrollDir={scrollDir}
             />
           ))}
